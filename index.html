@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YTD RED - YouTube Video & Audio Downloader</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            bg: '#08080a',
+                            surface: '#111116',
+                            card: '#18181f',
+                            border: '#262630'
+                        },
+                        brand: {
+                            red: '#ff1e42',
+                            redHover: '#e01233',
+                            darkRed: '#800a1c',
+                            glow: 'rgba(255, 30, 66, 0.35)'
+                        }
+                    },
+                    boxShadow: {
+                        'glow-red': '0 0 25px -5px rgba(255, 30, 66, 0.5)',
+                        'glow-red-lg': '0 0 45px -5px rgba(255, 30, 66, 0.65)',
+                        'glow-card': '0 0 20px 0 rgba(255, 30, 66, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08080a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262630;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff1e42;
+        }
+
+        /* Ambient Radial Glow */
+        .ambient-glow {
+            position: absolute;
+            width: 650px;
+            height: 650px;
+            background: radial-gradient(circle, rgba(255,30,66,0.18) 0%, rgba(0,0,0,0) 70%);
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Styles */
+        .glass-card {
+            background: rgba(24, 24, 31, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card-hover:hover {
+            border-color: rgba(255, 30, 66, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -10px rgba(255, 30, 66, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-gray-100 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-red selection:text-white relative overflow-x-hidden">
+
+    <!-- Ambient Glow Effect -->
+    <div class="ambient-glow"></div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 glass-card border-b border-dark-border/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-darkRed to-brand-red flex items-center justify-center shadow-glow-red group-hover:scale-105 transition-transform">
+                    <i data-lucide="play" class="w-5 h-5 text-white fill-white"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-black tracking-tight text-white flex items-center gap-1">
+                        YTD <span class="text-brand-red">RED</span>
+                    </span>
+                    <span class="text-[10px] text-gray-400 -mt-1 font-semibold tracking-widest uppercase">PRO DOWNLOADER</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#features" class="text-sm font-medium text-gray-300 hover:text-brand-red transition-colors flex items-center gap-1.5">
+                    <i data-lucide="zap" class="w-4 h-4 text-brand-red"></i> Recursos
+                </a>
+                <a href="#how-it-works" class="text-sm font-medium text-gray-300 hover:text-brand-red transition-colors flex items-center gap-1.5">
+                    <i data-lucide="help-circle" class="w-4 h-4 text-brand-red"></i> Como Usar
+                </a>
+                <a href="#faq" class="text-sm font-medium text-gray-300 hover:text-brand-red transition-colors flex items-center gap-1.5">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-brand-red"></i> Vantagens
+                </a>
+            </nav>
+
+            <!-- Action Button -->
+            <div class="flex items-center gap-4">
+                <a href="#download-box" class="relative group px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-brand-red to-red-600 shadow-glow-red hover:shadow-glow-red-lg transition-all duration-300 active:scale-95 flex items-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    Baixar Vídeo
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 z-10">
+
+        <!-- Hero Section -->
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-12 text-center relative">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card border border-brand-red/30 text-brand-red text-xs font-semibold mb-6 shadow-sm">
+                <span class="flex h-2 w-2 rounded-full bg-brand-red animate-ping"></span>
+                Suporte para YouTube 4K Ultra HD & MP3 HQ 320kbps
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight sm:leading-none mb-6">
+                Baixe Vídeos do YouTube <br class="hidden sm:inline"/>
+                em <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-red via-red-400 to-amber-500">Qualidade Máxima</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+                Simples, rápido e 100% gratuito. Converta seus vídeos favoritos para MP4 em alta definição ou extraia áudios em MP3 em segundos.
+            </p>
+
+            <!-- Input Box -->
+            <div id="download-box" class="max-w-3xl mx-auto relative group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-brand-red to-red-700 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+                <div class="relative glass-card p-2 sm:p-3 rounded-2xl border border-dark-border flex flex-col sm:flex-row items-center gap-2 shadow-2xl">
+                    <div class="flex items-center w-full pl-3 pr-2 py-1">
+                        <i data-lucide="link-2" class="w-6 h-6 text-gray-400 mr-3 flex-shrink-0"></i>
+                        <input type="text" id="urlInput" placeholder="Cole o link do YouTube aqui (ex: https://youtube.com/watch?...)" 
+                            class="w-full bg-transparent text-white placeholder-gray-500 text-sm sm:text-base focus:outline-none focus:ring-0 border-none">
+                        <button type="button" id="clearBtn" class="text-gray-500 hover:text-gray-300 p-1 hidden">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <button id="fetchBtn" onclick="handleFetch()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-brand-red to-red-600 hover:from-red-600 hover:to-brand-red text-white font-bold text-base shadow-glow-red hover:shadow-glow-red-lg transition-all flex items-center justify-center gap-2 flex-shrink-0 active:scale-95">
+                        <span id="btnText">Analisar</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Feature Tags -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mt-6 text-xs text-gray-400 font-medium">
+                <span class="flex items-center gap-1 bg-dark-card/80 px-3 py-1.5 rounded-lg border border-dark-border">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> 4K 2160p & 1080p60
+                </span>
+                <span class="flex items-center gap-1 bg-dark-card/80 px-3 py-1.5 rounded-lg border border-dark-border">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> MP3 até 320 kbps
+                </span>
+                <span class="flex items-center gap-1 bg-dark-card/80 px-3 py-1.5 rounded-lg border border-dark-border">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> YouTube Shorts
+                </span>
+                <span class="flex items-center gap-1 bg-dark-card/80 px-3 py-1.5 rounded-lg border border-dark-border">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-brand-red"></i> Sem cadastro
+                </span>
+            </div>
+        </section>
+
+        <!-- Simulated Video Preview Section -->
+        <section id="previewSection" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-6 transition-all duration-500">
+            <div class="glass-card rounded-2xl border border-brand-red/30 p-6 shadow-glow-card relative overflow-hidden">
+                <!-- Glowing Accent Line -->
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-brand-red to-transparent"></div>
+
+                <div class="flex flex-col lg:flex-row gap-6 items-start">
+                    <!-- Video Thumbnail Preview -->
+                    <div class="relative w-full lg:w-80 h-48 rounded-xl overflow-hidden flex-shrink-0 bg-dark-surface border border-dark-border group">
+                        <img id="videoThumb" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop" alt="Video Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute bottom-2 right-2 bg-black/80 px-2 py-0.5 rounded text-xs font-mono text-white font-bold">
+                            10:24
+                        </div>
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i data-lucide="play-circle" class="w-12 h-12 text-brand-red"></i>
+                        </div>
+                    </div>
+
+                    <!-- Video Details & Formats -->
+                    <div class="flex-1 w-full">
+                        <div class="flex items-start justify-between gap-4 mb-2">
+                            <div>
+                                <h3 id="videoTitle" class="text-lg font-bold text-white line-clamp-2 leading-snug">
+                                    Cyberpunk 2077 Night City 4K Ultra HD Ambient Walk & Beats
+                                </h3>
+                                <p id="channelName" class="text-sm text-gray-400 mt-1 flex items-center gap-1.5">
+                                    <i data-lucide="youtube" class="w-4 h-4 text-brand-red"></i> YTD Music Channel • <span class="text-gray-500">1.8M visualizações</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Format Selector Tabs (MP4 / MP3) -->
+                        <div class="flex items-center gap-2 border-b border-dark-border mt-4 mb-4 pb-2">
+                            <button id="tabVideo" onclick="switchTab('video')" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-brand-red text-white transition-all flex items-center gap-2">
+                                <i data-lucide="video" class="w-4 h-4"></i> Vídeo (MP4)
+                            </button>
+                            <button id="tabAudio" onclick="switchTab('audio')" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-dark-surface text-gray-400 hover:text-white transition-all flex items-center gap-2">
+                                <i data-lucide="music" class="w-4 h-4"></i> Áudio (MP3)
+                            </button>
+                        </div>
+
+                        <!-- MP4 Video Options -->
+                        <div id="videoOptions" class="space-y-2.5">
+                            <!-- 4K Row -->
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-dark-surface/80 border border-dark-border hover:border-brand-red/40 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="px-2.5 py-1 rounded bg-brand-red/20 text-brand-red font-extrabold text-xs">4K 2160p</span>
+                                    <span class="text-xs text-gray-400 hidden sm:inline">60 FPS • MP4</span>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span class="text-xs font-mono text-gray-400">1.2 GB</span>
+                                    <button onclick="simulateDownload('4K 2160p')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-brand-red hover:bg-brand-redHover text-white transition-all shadow-glow-red flex items-center gap-1.5">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Baixar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 1080p Row -->
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-dark-surface/80 border border-dark-border hover:border-brand-red/40 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 font-extrabold text-xs">FHD 1080p</span>
+                                    <span class="text-xs text-gray-400 hidden sm:inline">60 FPS • MP4</span>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span class="text-xs font-mono text-gray-400">280 MB</span>
+                                    <button onclick="simulateDownload('1080p')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-dark-card hover:bg-brand-red text-gray-200 hover:text-white border border-dark-border hover:border-transparent transition-all flex items-center gap-1.5">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Baixar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 720p Row -->
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-dark-surface/80 border border-dark-border hover:border-brand-red/40 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="px-2.5 py-1 rounded bg-blue-500/20 text-blue-400 font-extrabold text-xs">HD 720p</span>
+                                    <span class="text-xs text-gray-400 hidden sm:inline">30 FPS • MP4</span>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span class="text-xs font-mono text-gray-400">120 MB</span>
+                                    <button onclick="simulateDownload('720p')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-dark-card hover:bg-brand-red text-gray-200 hover:text-white border border-dark-border hover:border-transparent transition-all flex items-center gap-1.5">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Baixar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MP3 Audio Options (Hidden by default) -->
+                        <div id="audioOptions" class="space-y-2.5 hidden">
+                            <!-- MP3 320kbps -->
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-dark-surface/80 border border-dark-border hover:border-brand-red/40 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-400 font-extrabold text-xs">MP3 320 kbps</span>
+                                    <span class="text-xs text-gray-400 hidden sm:inline">Alta Qualidade HQ</span>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span class="text-xs font-mono text-gray-400">24.5 MB</span>
+                                    <button onclick="simulateDownload('MP3 320kbps')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-brand-red hover:bg-brand-redHover text-white transition-all shadow-glow-red flex items-center gap-1.5">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Baixar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- MP3 128kbps -->
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-dark-surface/80 border border-dark-border hover:border-brand-red/40 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="px-2.5 py-1 rounded bg-gray-500/20 text-gray-300 font-extrabold text-xs">MP3 128 kbps</span>
+                                    <span class="text-xs text-gray-400 hidden sm:inline">Tamanho Leve</span>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span class="text-xs font-mono text-gray-400">9.8 MB</span>
+                                    <button onclick="simulateDownload('MP3 128kbps')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-dark-card hover:bg-brand-red text-gray-200 hover:text-white border border-dark-border hover:border-transparent transition-all flex items-center gap-1.5">
+                                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Baixar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-extrabold text-white tracking-tight sm:text-4xl">
+                    Recursos do <span class="text-brand-red">YTD RED</span>
+                </h2>
+                <p class="text-gray-400 mt-4 text-base">
+                    Desenvolvido com foco na melhor velocidade de conversão e uma interface moderna livre de propagandas abusivas.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="glass-card glass-card-hover p-6 rounded-2xl border border-dark-border relative group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Velocidade Máxima</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Servidores de alta performance para converter e disponibilizar seus arquivos sem fila de espera.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card glass-card-hover p-6 rounded-2xl border border-dark-border relative group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="tv" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Suporte 4K Ultra HD</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Baixe vídeos na resolução original de até 4K (2160p) mantendo a fluidez de 60 frames por segundo.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card glass-card-hover p-6 rounded-2xl border border-dark-border relative group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="music" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Extração MP3 HQ</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Extraia faixas de áudio das suas listas ou músicas na qualidade bitrate de 320 kbps.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-card glass-card-hover p-6 rounded-2xl border border-dark-border relative group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-red/10 border border-brand-red/30 flex items-center justify-center text-brand-red mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">100% Limpo e Seguro</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Sem pop-ups intrusivos, sem rastreadores e sem necessidade de instalar aplicativos externos.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 border border-dark-border bg-gradient-to-b from-dark-card to-dark-surface relative overflow-hidden">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Como Funciona</h3>
+                    <p class="text-sm text-gray-400 mt-2">Baixe seus vídeos favoritos em apenas 3 passos simples</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-12 h-12 rounded-full bg-brand-red/20 text-brand-red font-black text-xl flex items-center justify-center border border-brand-red/40 mb-4">
+                            1
+                        </div>
+                        <h4 class="text-white font-bold mb-1">Copie o Link</h4>
+                        <p class="text-sm text-gray-400">Acesse o YouTube e copie a URL do vídeo que deseja baixar.</p>
+                    </div>
+
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-12 h-12 rounded-full bg-brand-red/20 text-brand-red font-black text-xl flex items-center justify-center border border-brand-red/40 mb-4">
+                            2
+                        </div>
+                        <h4 class="text-white font-bold mb-1">Cole o Link</h4>
+                        <p class="text-sm text-gray-400">Insira a URL na caixa de entrada acima e clique em "Analisar".</p>
+                    </div>
+
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-12 h-12 rounded-full bg-brand-red/20 text-brand-red font-black text-xl flex items-center justify-center border border-brand-red/40 mb-4">
+                            3
+                        </div>
+                        <h4 class="text-white font-bold mb-1">Escolha o Formato</h4>
+                        <p class="text-sm text-gray-400">Selecione entre MP4 ou MP3 e inicie o download imediato.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-card bg-dark-card border border-brand-red/40 px-5 py-3 rounded-xl shadow-glow-red flex items-center gap-3">
+            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
+            <span id="toastMsg" class="text-sm font-semibold text-white">Iniciando download...</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-brand-red/20 bg-dark-bg py-12 z-10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-brand-red flex items-center justify-center">
+                    <i data-lucide="play" class="w-4 h-4 text-white fill-white"></i>
+                </div>
+                <span class="text-lg font-bold text-white">YTD <span class="text-brand-red">RED</span></span>
+            </div>
+
+            <p class="text-xs text-gray-500 text-center">
+                &copy; 2026 YTD RED. Todos os direitos reservados. Design para publicação direta no GitHub Pages.
+            </p>
+
+            <div class="flex items-center gap-6 text-xs text-gray-400">
+                <a href="#" class="hover:text-brand-red transition-colors">Termos</a>
+                <a href="#" class="hover:text-brand-red transition-colors">Privacidade</a>
+                <a href="#" class="hover:text-brand-red transition-colors">Contato</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        const urlInput = document.getElementById('urlInput');
+        const clearBtn = document.getElementById('clearBtn');
+        const previewSection = document.getElementById('previewSection');
+        const btnText = document.getElementById('btnText');
+        const fetchBtn = document.getElementById('fetchBtn');
+
+        // Toggle Clear Icon
+        urlInput.addEventListener('input', () => {
+            if (urlInput.value.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+        });
+
+        clearBtn.addEventListener('click', () => {
+            urlInput.value = '';
+            clearBtn.classList.add('hidden');
+            previewSection.classList.add('hidden');
+        });
+
+        // Simulate Analyzing State
+        function handleFetch() {
+            btnText.textContent = "Analisando...";
+            fetchBtn.disabled = true;
+
+            setTimeout(() => {
+                btnText.textContent = "Analisar";
+                fetchBtn.disabled = false;
+
+                // Display Video Card
+                previewSection.classList.remove('hidden');
+                previewSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 800);
+        }
+
+        // Tab Switching (MP4 / MP3)
+        function switchTab(type) {
+            const tabVideo = document.getElementById('tabVideo');
+            const tabAudio = document.getElementById('tabAudio');
+            const videoOptions = document.getElementById('videoOptions');
+            const audioOptions = document.getElementById('audioOptions');
+
+            if (type === 'video') {
+                tabVideo.className = "px-4 py-1.5 rounded-lg text-sm font-bold bg-brand-red text-white transition-all flex items-center gap-2";
+                tabAudio.className = "px-4 py-1.5 rounded-lg text-sm font-bold bg-dark-surface text-gray-400 hover:text-white transition-all flex items-center gap-2";
+                videoOptions.classList.remove('hidden');
+                audioOptions.classList.add('hidden');
+            } else {
+                tabAudio.className = "px-4 py-1.5 rounded-lg text-sm font-bold bg-brand-red text-white transition-all flex items-center gap-2";
+                tabVideo.className = "px-4 py-1.5 rounded-lg text-sm font-bold bg-dark-surface text-gray-400 hover:text-white transition-all flex items-center gap-2";
+                audioOptions.classList.remove('hidden');
+                videoOptions.classList.add('hidden');
+            }
+        }
+
+        // Trigger Download Notification Toast
+        function simulateDownload(quality) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+
+            toastMsg.textContent = `Iniciando download em ${quality}...`;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
