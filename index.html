@@ -1,670 +1,81 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark scroll-smooth">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YTD RED Pro - YouTube Downloader Desktop</title>
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts: Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        obsidian: {
-                            base: '#08090d',
-                            surface: '#11131a',
-                            card: '#161922',
-                            border: 'rgba(255, 255, 255, 0.08)'
-                        },
-                        brand: {
-                            crimson: '#ff2a4b',
-                            crimsonHover: '#d61a38',
-                            darkRed: '#500913',
-                            glow: 'rgba(255, 42, 75, 0.25)'
-                        }
-                    },
-                    boxShadow: {
-                        'glow-crimson': '0 0 25px rgba(255, 42, 75, 0.35)',
-                        'glow-lg': '0 0 45px rgba(255, 42, 75, 0.5)',
-                        'card-depth': '0 10px 30px -10px rgba(0, 0, 0, 0.7)',
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #08090d; }
-        ::-webkit-scrollbar-thumb { background: #222634; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #ff2a4b; }
-
-        /* Disable Text Selection on UI Chrome for Native App Feel */
-        .no-select { user-select: none; -webkit-user-select: none; }
-
-        /* Window Titlebar Drag region */
-        .titlebar-drag { -webkit-app-region: drag; }
-        .titlebar-no-drag { -webkit-app-region: no-drag; }
-
-        /* Glassmorphism Styles */
-        .glass-panel {
-            background: rgba(17, 19, 26, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .ambient-bg {
-            position: fixed;
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(255,42,75,0.12) 0%, rgba(8,9,13,0) 70%);
-            top: -200px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 0;
-            pointer-events: none;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEDIA DOWNLOADER PRO v1.1.0 — Baixe e converta suas mídias</title>
+<meta name="description" content="Baixe vídeos do YouTube e do Instagram pelo link, vários links de uma vez, playlist, trecho, pastas por cliente ou projeto e verificação de duplicados. Windows 10/11, grátis.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#101114;color:#f5f5f7}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;background:rgba(16,17,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid #26282e}
+.logo{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:.04em}
+.mark{width:42px;height:42px;border-radius:11px;background:#e63b2e;display:grid;place-items:center;font-size:24px;color:#fff}
+.pro{background:#e63b2e;color:#fff;border-radius:6px;padding:2px 7px;font-size:12px;vertical-align:middle}
+.btn{display:inline-block;background:#e63b2e;color:#fff;font-weight:800;padding:14px 24px;border-radius:12px;box-shadow:0 10px 28px rgba(230,59,46,.35)}
+.btn:hover{background:#f04a3c}
+.btn2{display:inline-block;border:1px solid #3a3d45;color:#fff;font-weight:700;padding:14px 24px;border-radius:12px}
+.hero{padding:72px 6vw 56px;text-align:center;background:radial-gradient(900px 420px at 50% -80px,rgba(230,59,46,.35),transparent 65%)}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.05;max-width:900px;margin:0 auto 18px}
+.hero p{font-size:clamp(17px,2.4vw,22px);color:#c9ccd4;max-width:760px;margin:0 auto 30px}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px;color:#c9ccd4}
+.badges span{border:1px solid #33363f;border-radius:999px;padding:7px 14px;font-size:14px}
+.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+section{padding:54px 6vw;max-width:1180px;margin:0 auto}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:24px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#191b20;border:1px solid #292c34;border-radius:18px;padding:24px}
+.card b{display:block;font-size:19px;margin-bottom:8px}
+.card p{color:#b9bdc8;line-height:1.55}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;text-align:center}
+.num{width:46px;height:46px;margin:0 auto 12px;border-radius:50%;background:#e63b2e;display:grid;place-items:center;font-weight:900}
+.note{background:#191b20;border:1px solid #292c34;border-radius:18px;padding:26px;color:#c9ccd4;line-height:1.65}
+footer{padding:34px 6vw;border-top:1px solid #26282e;color:#9aa0ad;text-align:center}
+@media(max-width:640px){.top .btn{padding:10px 14px}.hero{padding-top:48px}}
+</style>
 </head>
-<body class="bg-obsidian-base text-gray-100 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-crimson selection:text-white relative overflow-x-hidden no-select">
-
-    <div class="ambient-bg"></div>
-
-    <!-- 1. ELECTRON-LIKE WINDOW TITLEBAR -->
-    <header class="h-10 bg-obsidian-surface border-b border-obsidian-border flex items-center justify-between px-3 z-50 sticky top-0 titlebar-drag">
-        <div class="flex items-center gap-2.5">
-            <div class="w-5 h-5 rounded-md bg-gradient-to-tr from-brand-darkRed to-brand-crimson flex items-center justify-center shadow-glow-crimson">
-                <i data-lucide="play" class="w-3 h-3 text-white fill-white"></i>
-            </div>
-            <span class="text-xs font-bold tracking-wide text-gray-200">YTD <span class="text-brand-crimson">RED</span> Pro <span class="text-[10px] text-gray-500 font-normal">v1.0.4 - Local Desktop</span></span>
-        </div>
-
-        <!-- Engine Status & Window Controls -->
-        <div class="flex items-center gap-3 titlebar-no-drag">
-            <!-- Engine Status Badge -->
-            <div id="engineStatusBadge" class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-mono">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span id="engineStatusText">Local Engine Active</span>
-            </div>
-
-            <!-- Settings Gear Button -->
-            <button onclick="toggleSettingsModal()" class="p-1 hover:bg-white/10 rounded text-gray-400 hover:text-white transition-colors" title="Configurações da API / Backend">
-                <i data-lucide="settings" class="w-4 h-4"></i>
-            </button>
-
-            <div class="h-4 w-[1px] bg-obsidian-border my-auto"></div>
-
-            <!-- Window Action Buttons -->
-            <div class="flex items-center">
-                <button onclick="showToast('Minimizando aplicativo...', 'info')" class="p-1.5 hover:bg-white/10 text-gray-400 hover:text-white rounded transition-colors" title="Minimizar">
-                    <i data-lucide="minus" class="w-3.5 h-3.5"></i>
-                </button>
-                <button onclick="showToast('Alternando tela cheia...', 'info')" class="p-1.5 hover:bg-white/10 text-gray-400 hover:text-white rounded transition-colors" title="Maximizar">
-                    <i data-lucide="square" class="w-3 h-3"></i>
-                </button>
-                <button onclick="showToast('O aplicativo continuará rodando em segundo plano.', 'warning')" class="p-1.5 hover:bg-brand-crimson text-gray-400 hover:text-white rounded transition-colors" title="Fechar">
-                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- MAIN CONTAINER -->
-    <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 flex flex-col gap-6 z-10">
-
-        <!-- HERO & INPUT SECTION -->
-        <section class="glass-panel p-6 sm:p-8 rounded-2xl shadow-card-depth relative overflow-hidden">
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
-                <div>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-                        YouTube <span class="text-brand-crimson">Media Downloader</span>
-                    </h1>
-                    <p class="text-sm text-gray-400 mt-1">Insira a URL do vídeo ou Short para extrair em MP4 4K ou MP3 Lossless 320kbps.</p>
-                </div>
-
-                <!-- Fast Preset Shortcuts -->
-                <div class="flex items-center gap-2 text-xs">
-                    <span class="text-gray-500 font-mono">Atalhos:</span>
-                    <kbd class="px-2 py-1 rounded bg-obsidian-card border border-obsidian-border text-gray-300 font-mono">Ctrl + V</kbd> Colar
-                    <kbd class="px-2 py-1 rounded bg-obsidian-card border border-obsidian-border text-gray-300 font-mono">/</kbd> Buscar
-                </div>
-            </div>
-
-            <!-- Input Bar Component -->
-            <div class="relative group">
-                <div class="absolute -inset-0.5 bg-gradient-to-r from-brand-crimson to-red-700 rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-300"></div>
-                
-                <div class="relative flex flex-col sm:flex-row items-center gap-2 bg-obsidian-surface p-2 rounded-xl border border-obsidian-border">
-                    <div class="flex items-center flex-1 w-full pl-3 pr-2 py-1">
-                        <i data-lucide="link" class="w-5 h-5 text-gray-500 mr-2 flex-shrink-0"></i>
-                        <input type="text" id="urlInput" placeholder="Cole o link do YouTube (ex: https://www.youtube.com/watch?v=...)" 
-                            class="w-full bg-transparent text-white placeholder-gray-500 text-sm focus:outline-none border-none select-text">
-                        
-                        <!-- Clear Input Button -->
-                        <button type="button" id="clearBtn" class="text-gray-500 hover:text-white p-1 hidden">
-                            <i data-lucide="x" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-
-                    <div class="flex items-center gap-2 w-full sm:w-auto">
-                        <!-- Paste Clipboard Button -->
-                        <button type="button" onclick="pasteFromClipboard()" class="px-3 py-2.5 rounded-lg bg-obsidian-card hover:bg-white/10 border border-obsidian-border text-xs font-semibold text-gray-300 flex items-center gap-1.5 transition-colors">
-                            <i data-lucide="clipboard" class="w-4 h-4 text-brand-crimson"></i> Colar
-                        </button>
-
-                        <!-- Analyze Button -->
-                        <button id="fetchBtn" onclick="analyzeUrl()" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-gradient-to-r from-brand-crimson to-brand-crimsonHover text-white font-bold text-sm shadow-glow-crimson hover:shadow-glow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
-                            <span id="btnText">Analisar</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Target Folder Selection bar -->
-            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs border-t border-obsidian-border/50 pt-3">
-                <div class="flex items-center gap-2 text-gray-400">
-                    <i data-lucide="folder-output" class="w-4 h-4 text-brand-crimson"></i>
-                    <span>Pasta de Saída:</span>
-                    <span id="outputPath" class="font-mono text-gray-200 bg-obsidian-card px-2 py-0.5 rounded border border-obsidian-border">C:\Users\Downloads\YTD_Red</span>
-                </div>
-                <button onclick="selectOutputFolder()" class="text-brand-crimson hover:underline font-semibold flex items-center gap-1">
-                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Alterar Pasta
-                </button>
-            </div>
-        </section>
-
-        <!-- 2. MEDIA PREVIEW & CONVERSION DASHBOARD (Hidden until link analyzed) -->
-        <section id="previewSection" class="hidden glass-panel p-6 rounded-2xl border border-brand-crimson/30 shadow-card-depth relative">
-            <div class="flex flex-col lg:flex-row gap-6 items-start">
-                
-                <!-- Video Thumbnail Preview Box -->
-                <div class="relative w-full lg:w-80 h-48 rounded-xl overflow-hidden bg-obsidian-surface border border-obsidian-border flex-shrink-0 group">
-                    <img id="mediaThumb" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop" alt="Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    <div class="absolute bottom-2 right-2 bg-black/80 px-2 py-0.5 rounded text-xs font-mono text-white font-bold" id="mediaDuration">
-                        04:15
-                    </div>
-                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <i data-lucide="play-circle" class="w-12 h-12 text-brand-crimson"></i>
-                    </div>
-                </div>
-
-                <!-- Media Info & Format Selector -->
-                <div class="flex-1 w-full">
-                    <div class="flex items-start justify-between gap-4">
-                        <div>
-                            <span class="inline-block px-2 py-0.5 rounded bg-brand-crimson/20 border border-brand-crimson/30 text-brand-crimson text-[10px] font-bold uppercase tracking-wider mb-2" id="mediaTypeBadge">Vídeo YouTube</span>
-                            <h2 id="mediaTitle" class="text-lg font-bold text-white leading-snug line-clamp-2">
-                                Cyberpunk 2077 Night City Synthwave Mix - 4K Ultra HD
-                            </h2>
-                            <p id="mediaAuthor" class="text-xs text-gray-400 mt-1 flex items-center gap-2">
-                                <span class="flex items-center gap-1 text-gray-300 font-medium"><i data-lucide="user" class="w-3.5 h-3.5 text-brand-crimson"></i> Neon Beats Studio</span> • 
-                                <span>1.4M Visualizações</span>
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Format Selector Tabs -->
-                    <div class="flex items-center gap-2 border-b border-obsidian-border mt-5 mb-4 pb-2">
-                        <button id="tabVideo" onclick="switchFormatTab('video')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-brand-crimson text-white transition-all flex items-center gap-1.5">
-                            <i data-lucide="video" class="w-3.5 h-3.5"></i> Vídeo (MP4)
-                        </button>
-                        <button id="tabAudio" onclick="switchFormatTab('audio')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-obsidian-card text-gray-400 hover:text-white border border-obsidian-border transition-all flex items-center gap-1.5">
-                            <i data-lucide="music" class="w-3.5 h-3.5"></i> Áudio (MP3)
-                        </button>
-                    </div>
-
-                    <!-- Video Qualities List -->
-                    <div id="videoOptions" class="space-y-2">
-                        <!-- 4K Stream -->
-                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian-surface/90 border border-obsidian-border hover:border-brand-crimson/40 transition-colors">
-                            <div class="flex items-center gap-3">
-                                <span class="px-2 py-0.5 rounded bg-brand-crimson/20 text-brand-crimson font-extrabold text-[11px]">4K 2160p</span>
-                                <span class="text-xs text-gray-400">60 FPS • AV1 / MP4</span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <span class="text-xs font-mono text-gray-400">~850 MB</span>
-                                <button onclick="addToDownloadQueue('Cyberpunk 2077 Night City Synthwave Mix', 'MP4 4K 2160p', '850 MB')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-crimson hover:bg-brand-crimsonHover text-white shadow-glow-crimson transition-all flex items-center gap-1">
-                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Baixar
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- 1080p Stream -->
-                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian-surface/90 border border-obsidian-border hover:border-brand-crimson/40 transition-colors">
-                            <div class="flex items-center gap-3">
-                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-extrabold text-[11px]">FHD 1080p</span>
-                                <span class="text-xs text-gray-400">60 FPS • H.264 / MP4</span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <span class="text-xs font-mono text-gray-400">~240 MB</span>
-                                <button onclick="addToDownloadQueue('Cyberpunk 2077 Night City Synthwave Mix', 'MP4 FHD 1080p', '240 MB')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-card hover:bg-brand-crimson text-gray-200 hover:text-white border border-obsidian-border hover:border-transparent transition-all flex items-center gap-1">
-                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Baixar
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- 720p Stream -->
-                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian-surface/90 border border-obsidian-border hover:border-brand-crimson/40 transition-colors">
-                            <div class="flex items-center gap-3">
-                                <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 font-extrabold text-[11px]">HD 720p</span>
-                                <span class="text-xs text-gray-400">30 FPS • MP4</span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <span class="text-xs font-mono text-gray-400">~95 MB</span>
-                                <button onclick="addToDownloadQueue('Cyberpunk 2077 Night City Synthwave Mix', 'MP4 HD 720p', '95 MB')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-card hover:bg-brand-crimson text-gray-200 hover:text-white border border-obsidian-border hover:border-transparent transition-all flex items-center gap-1">
-                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Baixar
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Audio Qualities List (Hidden by default) -->
-                    <div id="audioOptions" class="space-y-2 hidden">
-                        <!-- MP3 320kbps Stream -->
-                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian-surface/90 border border-obsidian-border hover:border-brand-crimson/40 transition-colors">
-                            <div class="flex items-center gap-3">
-                                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-extrabold text-[11px]">MP3 320 kbps</span>
-                                <span class="text-xs text-gray-400">Áudio HQ Lossless</span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <span class="text-xs font-mono text-gray-400">~18 MB</span>
-                                <button onclick="addToDownloadQueue('Cyberpunk 2077 Night City Synthwave Mix', 'MP3 320kbps', '18 MB')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-crimson hover:bg-brand-crimsonHover text-white shadow-glow-crimson transition-all flex items-center gap-1">
-                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Baixar
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- WAV Stream -->
-                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian-surface/90 border border-obsidian-border hover:border-brand-crimson/40 transition-colors">
-                            <div class="flex items-center gap-3">
-                                <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-400 font-extrabold text-[11px]">WAV Uncompressed</span>
-                                <span class="text-xs text-gray-400">Studio Audio</span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <span class="text-xs font-mono text-gray-400">~48 MB</span>
-                                <button onclick="addToDownloadQueue('Cyberpunk 2077 Night City Synthwave Mix', 'WAV Audio', '48 MB')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-card hover:bg-brand-crimson text-gray-200 hover:text-white border border-obsidian-border hover:border-transparent transition-all flex items-center gap-1">
-                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Baixar
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. LIVE DOWNLOAD MANAGER QUEUE -->
-        <section class="glass-panel p-6 rounded-2xl border border-obsidian-border shadow-card-depth">
-            <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="download-cloud" class="w-5 h-5 text-brand-crimson"></i>
-                    <h2 class="text-base font-bold text-white">Gerenciador de Downloads</h2>
-                    <span id="activeDownloadsCount" class="px-2 py-0.5 rounded-full bg-brand-crimson/20 border border-brand-crimson/30 text-brand-crimson text-xs font-mono font-bold">0 ativos</span>
-                </div>
-
-                <button onclick="clearCompletedDownloads()" class="text-xs text-gray-400 hover:text-white transition-colors flex items-center gap-1">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Limpar Concluídos
-                </button>
-            </div>
-
-            <!-- Queue Items Container -->
-            <div id="queueList" class="space-y-3">
-                <!-- Empty state placeholder -->
-                <div id="emptyQueueMsg" class="py-10 text-center border-2 border-dashed border-obsidian-border rounded-xl">
-                    <i data-lucide="inbox" class="w-8 h-8 text-gray-600 mx-auto mb-2"></i>
-                    <p class="text-sm text-gray-400 font-medium">Nenhum download em andamento.</p>
-                    <p class="text-xs text-gray-600 mt-0.5">Analise um link e selecione a qualidade para iniciar.</p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- 4. BACKEND / API CONFIGURATION MODAL -->
-    <div id="settingsModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
-        <div class="glass-panel max-w-md w-full p-6 rounded-2xl border border-obsidian-border shadow-2xl relative">
-            <div class="flex items-center justify-between mb-4 border-b border-obsidian-border pb-3">
-                <h3 class="text-base font-bold text-white flex items-center gap-2">
-                    <i data-lucide="sliders" class="w-4 h-4 text-brand-crimson"></i>
-                    Configurações do Backend / API
-                </h3>
-                <button onclick="toggleSettingsModal()" class="text-gray-400 hover:text-white">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div class="space-y-4 text-xs">
-                <div>
-                    <label class="block text-gray-300 font-medium mb-1">Engine de Download Preferencial:</label>
-                    <select id="engineSelect" class="w-full bg-obsidian-surface border border-obsidian-border rounded-lg p-2.5 text-white focus:outline-none focus:border-brand-crimson">
-                        <option value="cobalt">Cobalt API / High Speed Cluster</option>
-                        <option value="ytdown">ytdown.to Engine (Proxy)</option>
-                        <option value="ytdlp">Local yt-dlp Executable (Localhost:8080)</option>
-                        <option value="simulation">Simulação em Alta Velocidade (Offline Test)</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-gray-300 font-medium mb-1">Endpoint de Proxy Personalizado (CORS/API):</label>
-                    <input type="text" id="apiEndpointInput" value="https://api.cobalt.tools/api/json" class="w-full bg-obsidian-surface border border-obsidian-border rounded-lg p-2.5 text-white font-mono focus:outline-none focus:border-brand-crimson">
-                </div>
-
-                <div>
-                    <label class="block text-gray-300 font-medium mb-1">Downloads Simultâneos Max:</label>
-                    <input type="number" value="3" min="1" max="10" class="w-full bg-obsidian-surface border border-obsidian-border rounded-lg p-2.5 text-white font-mono focus:outline-none focus:border-brand-crimson">
-                </div>
-
-                <div class="pt-2 flex justify-end gap-2">
-                    <button onclick="toggleSettingsModal()" class="px-4 py-2 rounded-lg bg-obsidian-card hover:bg-white/10 text-gray-300 font-semibold">Cancelar</button>
-                    <button onclick="saveSettings()" class="px-4 py-2 rounded-lg bg-brand-crimson hover:bg-brand-crimsonHover text-white font-bold shadow-glow-crimson">Salvar Alterações</button>
-                </div>
-            </div>
-        </div>
+<body>
+<header class="top">
+  <div class="logo"><div class="mark">↓</div><div>MEDIA DOWNLOADER <span class="pro">PRO</span></div></div>
+  <a class="btn" href="https://drive.google.com/uc?export=download&id=14lC3fdYeydEIzufaZra0plrtasFkcNxd">Baixar grátis</a>
+</header>
+<main>
+  <div class="hero">
+    <h1>Baixe e converta suas mídias.</h1>
+    <p>Cole um link do YouTube ou do Instagram, escolha o formato e tenha seu arquivo pronto. Vários links de uma vez, playlist, trecho e pastas por cliente ou projeto.</p>
+    <div class="actions">
+      <a class="btn" href="https://drive.google.com/uc?export=download&id=14lC3fdYeydEIzufaZra0plrtasFkcNxd">⬇ Baixar instalador v1.1.0</a>
+      <a class="btn2" href="https://drive.google.com/uc?export=download&id=1Y6dAmYFHN0PpJRKPvHVxFh_rkdd_7ooB">Versão portátil</a>
     </div>
-
-    <!-- 5. TOAST NOTIFICATION CONTAINER -->
-    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
-        // Init Lucide icons
-        lucide.createIcons();
-
-        // DOM elements
-        const urlInput = document.getElementById('urlInput');
-        const clearBtn = document.getElementById('clearBtn');
-        const previewSection = document.getElementById('previewSection');
-        const fetchBtn = document.getElementById('fetchBtn');
-        const btnText = document.getElementById('btnText');
-        const queueList = document.getElementById('queueList');
-        const emptyQueueMsg = document.getElementById('emptyQueueMsg');
-        const activeDownloadsCount = document.getElementById('activeDownloadsCount');
-
-        let downloadsQueue = [];
-
-        // Global Keyboard Shortcuts
-        document.addEventListener('keydown', (e) => {
-            // Hotkey '/' to focus search bar
-            if (e.key === '/' && document.activeElement !== urlInput) {
-                e.preventDefault();
-                urlInput.focus();
-            }
-            // Hotkey 'Esc' to clear
-            if (e.key === 'Escape') {
-                urlInput.value = '';
-                toggleClearBtn();
-            }
-        });
-
-        // Toggle clear input button
-        urlInput.addEventListener('input', toggleClearBtn);
-
-        function toggleClearBtn() {
-            if (urlInput.value.trim().length > 0) {
-                clearBtn.classList.remove('hidden');
-            } else {
-                clearBtn.classList.add('hidden');
-            }
-        }
-
-        clearBtn.addEventListener('click', () => {
-            urlInput.value = '';
-            toggleClearBtn();
-            previewSection.classList.add('hidden');
-        });
-
-        // Paste from Clipboard API
-        async function pasteFromClipboard() {
-            try {
-                const text = await navigator.clipboard.readText();
-                if (text) {
-                    urlInput.value = text.trim();
-                    toggleClearBtn();
-                    showToast('Link colado da área de transferência!', 'success');
-                    analyzeUrl();
-                }
-            } catch (err) {
-                showToast('Permissão de clipboard negada ou sem suporte.', 'warning');
-            }
-        }
-
-        // Analyze URL function
-        function analyzeUrl() {
-            const url = urlInput.value.trim();
-
-            if (!url) {
-                showToast('Por favor, cole um link do YouTube válido.', 'error');
-                return;
-            }
-
-            // Simple Regex YouTube Validation
-            const ytRegex = /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\/.+$/;
-            if (!ytRegex.test(url)) {
-                showToast('URL do YouTube inválida!', 'error');
-                return;
-            }
-
-            // Start Analysis Animation State
-            btnText.textContent = "Analisando...";
-            fetchBtn.disabled = true;
-
-            // Simulate Real API Media Extraction
-            setTimeout(() => {
-                btnText.textContent = "Analisar";
-                fetchBtn.disabled = false;
-
-                // Populate Preview Card (Mocking fetched media metadata)
-                document.getElementById('mediaTitle').textContent = extractVideoTitleFromUrl(url);
-                previewSection.classList.remove('hidden');
-                previewSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                showToast('Mídia analisada com sucesso!', 'success');
-            }, 900);
-        }
-
-        function extractVideoTitleFromUrl(url) {
-            if (url.includes('shorts')) {
-                return "YouTube Short - Viral Trend 4K Ultra HD";
-            }
-            return "Cyberpunk 2077 Night City Synthwave Mix - 4K Ultra HD";
-        }
-
-        // Switch Format Tabs (MP4 / MP3)
-        function switchFormatTab(type) {
-            const tabVideo = document.getElementById('tabVideo');
-            const tabAudio = document.getElementById('tabAudio');
-            const videoOptions = document.getElementById('videoOptions');
-            const audioOptions = document.getElementById('audioOptions');
-
-            if (type === 'video') {
-                tabVideo.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-brand-crimson text-white transition-all flex items-center gap-1.5";
-                tabAudio.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-obsidian-card text-gray-400 hover:text-white border border-obsidian-border transition-all flex items-center gap-1.5";
-                videoOptions.classList.remove('hidden');
-                audioOptions.classList.add('hidden');
-            } else {
-                tabAudio.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-brand-crimson text-white transition-all flex items-center gap-1.5";
-                tabVideo.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-obsidian-card text-gray-400 hover:text-white border border-obsidian-border transition-all flex items-center gap-1.5";
-                audioOptions.classList.remove('hidden');
-                videoOptions.classList.add('hidden');
-            }
-        }
-
-        // Add to live Download Queue Manager
-        function addToDownloadQueue(title, format, size) {
-            const id = 'dl_' + Date.now();
-            const downloadItem = {
-                id,
-                title,
-                format,
-                size,
-                progress: 0,
-                speed: (Math.random() * 8 + 4).toFixed(1) + ' MB/s',
-                status: 'downloading'
-            };
-
-            downloadsQueue.push(downloadItem);
-            renderQueue();
-            startDownloadSimulation(id);
-            showToast(`Iniciando download em ${format}...`, 'info');
-        }
-
-        function renderQueue() {
-            if (downloadsQueue.length === 0) {
-                emptyQueueMsg.classList.remove('hidden');
-                activeDownloadsCount.textContent = "0 ativos";
-                return;
-            }
-
-            emptyQueueMsg.classList.add('hidden');
-            const activeCount = downloadsQueue.filter(d => d.status === 'downloading').length;
-            activeDownloadsCount.textContent = `${activeCount} ativos`;
-
-            // Keep list updated
-            queueList.querySelectorAll('.queue-card').forEach(el => el.remove());
-
-            downloadsQueue.forEach(item => {
-                const div = document.createElement('div');
-                div.className = "queue-card p-3 rounded-xl bg-obsidian-surface border border-obsidian-border flex flex-col gap-2";
-                div.id = item.id;
-
-                div.innerHTML = `
-                    <div class="flex items-center justify-between text-xs">
-                        <div class="flex items-center gap-2 truncate max-w-md">
-                            <i data-lucide="${item.format.includes('MP3') ? 'music' : 'video'}" class="w-4 h-4 text-brand-crimson flex-shrink-0"></i>
-                            <span class="font-bold text-white truncate">${item.title}</span>
-                            <span class="px-2 py-0.5 rounded bg-obsidian-card text-gray-400 border border-obsidian-border text-[10px] font-mono">${item.format}</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span class="font-mono text-gray-400 text-[11px]" id="speed_${item.id}">${item.status === 'completed' ? 'Concluído' : item.speed}</span>
-                            <button onclick="cancelDownload('${item.id}')" class="text-gray-500 hover:text-red-400"><i data-lucide="x" class="w-4 h-4"></i></button>
-                        </div>
-                    </div>
-                    
-                    <div class="w-full bg-obsidian-card h-2 rounded-full overflow-hidden border border-obsidian-border">
-                        <div id="bar_${item.id}" class="bg-gradient-to-r from-brand-crimson to-red-500 h-full transition-all duration-300" style="width: ${item.progress}%"></div>
-                    </div>
-
-                    <div class="flex items-center justify-between text-[11px] text-gray-500 font-mono">
-                        <span id="percent_${item.id}">${item.progress}%</span>
-                        <span>${item.size}</span>
-                    </div>
-                `;
-
-                queueList.appendChild(div);
-            });
-
-            lucide.createIcons();
-        }
-
-        function startDownloadSimulation(id) {
-            const interval = setInterval(() => {
-                const item = downloadsQueue.find(d => d.id === id);
-                if (!item || item.status !== 'downloading') {
-                    clearInterval(interval);
-                    return;
-                }
-
-                item.progress += Math.floor(Math.random() * 12) + 5;
-
-                if (item.progress >= 100) {
-                    item.progress = 100;
-                    item.status = 'completed';
-                    clearInterval(interval);
-                    showToast(`Download concluído: ${item.title}`, 'success');
-                }
-
-                const bar = document.getElementById(`bar_${id}`);
-                const percent = document.getElementById(`percent_${id}`);
-                const speed = document.getElementById(`speed_${id}`);
-
-                if (bar) bar.style.width = item.progress + '%';
-                if (percent) percent.textContent = item.progress + '%';
-                if (speed && item.status === 'completed') speed.textContent = 'Pronto!';
-
-                renderQueue();
-            }, 400);
-        }
-
-        function cancelDownload(id) {
-            downloadsQueue = downloadsQueue.filter(d => d.id !== id);
-            renderQueue();
-            showToast('Download removido.', 'warning');
-        }
-
-        function clearCompletedDownloads() {
-            downloadsQueue = downloadsQueue.filter(d => d.status === 'downloading');
-            renderQueue();
-        }
-
-        function selectOutputFolder() {
-            showToast('Seleção de pasta aberta no Windows Explorer.', 'info');
-        }
-
-        // Modal Settings Toggle
-        function toggleSettingsModal() {
-            const modal = document.getElementById('settingsModal');
-            modal.classList.toggle('hidden');
-        }
-
-        function saveSettings() {
-            toggleSettingsModal();
-            showToast('Configurações salvas com sucesso!', 'success');
-        }
-
-        // Custom Toast Notification System
-        function showToast(message, type = 'info') {
-            const toastContainer = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-
-            let icon = 'info';
-            let borderColor = 'border-blue-500/40';
-
-            if (type === 'success') {
-                icon = 'check-circle';
-                borderColor = 'border-emerald-500/40';
-            } else if (type === 'error') {
-                icon = 'alert-triangle';
-                borderColor = 'border-brand-crimson/50';
-            } else if (type === 'warning') {
-                icon = 'alert-circle';
-                borderColor = 'border-amber-500/40';
-            }
-
-            toast.className = `glass-panel bg-obsidian-surface ${borderColor} px-4 py-3 rounded-xl shadow-glow-crimson flex items-center gap-3 text-xs text-white pointer-events-auto transform transition-all duration-300 translate-y-5 opacity-0`;
-            toast.innerHTML = `
-                <i data-lucide="${icon}" class="w-4 h-4 text-brand-crimson"></i>
-                <span class="font-semibold">${message}</span>
-            `;
-
-            toastContainer.appendChild(toast);
-            lucide.createIcons();
-
-            setTimeout(() => {
-                toast.classList.remove('translate-y-5', 'opacity-0');
-            }, 50);
-
-            setTimeout(() => {
-                toast.classList.add('translate-y-5', 'opacity-0');
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-    </script>
+    <div class="badges"><span>Windows 10/11</span><span>Grátis</span><span>v1.1.0</span><span>YouTube + Instagram</span></div>
+  </div>
+  <section>
+    <h2>O que a v1.1.0 faz</h2>
+    <div class="grid">
+      <div class="card"><b>YouTube e Instagram</b><p>Baixe vídeos pelo link, em MP4 ou MP3, direto no seu computador.</p></div>
+      <div class="card"><b>Vários links de uma vez</b><p>Cole até 50 links, um por linha, e baixe os selecionados em lote.</p></div>
+      <div class="card"><b>Playlist completa ou escolhida</b><p>Baixe a playlist inteira ou só os vídeos que você marcar.</p></div>
+      <div class="card"><b>Só o trecho que importa</b><p>Escolha início e fim e baixe apenas aquela parte do vídeo ou do áudio.</p></div>
+      <div class="card"><b>Nome e pastas do seu jeito</b><p>Escolha o nome do arquivo e organize os downloads em pastas por cliente ou projeto.</p></div>
+      <div class="card"><b>Sem baixar duplicado</b><p>O programa avisa e pula o que você já baixou, para não repetir arquivo.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Como funciona</h2>
+    <div class="steps">
+      <div class="card"><div class="num">1</div><b>Cole o link</b><p>Um link, vários links ou uma playlist.</p></div>
+      <div class="card"><div class="num">2</div><b>Escolha</b><p>Formato, qualidade, trecho, nome e pasta.</p></div>
+      <div class="card"><div class="num">3</div><b>Baixe</b><p>Acompanhe o progresso e abra a pasta quando terminar.</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="note">
+      <b style="color:#fff">Requisitos:</b> Windows 10 ou 11. O instalador ainda não tem assinatura digital, então o Windows SmartScreen pode mostrar um aviso na primeira abertura: clique em “Mais informações” e depois em “Executar assim mesmo”.<br><br>
+      Use apenas para conteúdo que você possui, em domínio público, licenciado para download ou permitido pela plataforma e pelo titular. O programa não burla DRM, paywalls, login pago nem restrições de acesso, e não armazena credenciais. Vídeos privados, stories e conteúdo que exige login não são baixados.
+    </div>
+  </section>
+</main>
+<footer>MEDIA DOWNLOADER PRO v1.1.0 • Windows 10/11 • Feito para baixar e organizar suas mídias</footer>
 </body>
 </html>
